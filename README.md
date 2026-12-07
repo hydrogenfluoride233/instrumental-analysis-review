@@ -6,7 +6,7 @@
 
 | 路径 | 内容 |
 |---|---|
-| `光谱\` | 光谱部分总结（第 1、2、3、4、5、7、8 章） |
+| `光谱\` | 光谱部分总结、讲稿与题单（第 1、2、3、4、5、7、8 章） |
 | `质谱\` | 质谱部分总结（第 18 章） |
 | `色谱\` | 块 1–8 讲课稿与题单，`合订本.md` 出成一份 PDF |
 | `电化学\` | 块 1–2 讲课稿与题单（块 3 起在写） |
@@ -18,10 +18,11 @@
 | 文件 | 内容 | 大小 | SHA-256（前 16 位） |
 |---|---|---|---|
 | [光谱部分 总结](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-07/spec-summary.pdf) | 第 1、2、3、4、5、7、8 章，40 页 | 6.6 MB | 0a56f6e394f922d0 |
+| [光谱部分 讲稿与题单](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-07/spec-notes.pdf) | 第 1、2、3、4、5、7、8 章 + 跨章综合，65 页 | 5.9 MB | caec73b7033f3057 |
 | [质谱部分 总结](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-07/mass-summary.pdf) | 第 18 章，11 页 | 0.9 MB | 5287038bf4109894 |
 | [色谱部分 讲稿与题单](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-07/chroma-notes.pdf) | 块 1–8，63 页 | 7.6 MB | 5517ddebc49cd513 |
 
-每块最终发两份：总结、讲稿与题单。电化学写完后补上，光谱、质谱的讲稿与题单在写。下载下来的文件名是链接里的英文名，内容不受影响；校验值取 SHA-256 前 16 位。
+每块最终发两份：总结、讲稿与题单。电化学、质谱的待补。下载下来的文件名是链接里的英文名，内容不受影响；校验值取 SHA-256 前 16 位。
 
 ## 重新生成 PDF
 
