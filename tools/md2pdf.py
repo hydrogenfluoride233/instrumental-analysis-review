@@ -191,8 +191,11 @@ BASE = src.resolve().parent
 md = src.read_text(encoding="utf-8")
 
 def _include(m):
-    f = (BASE / m.group(1)).resolve()
-    return f.read_text(encoding="utf-8") if f.exists() else ""
+    for base in (BASE, BASE.parent, BASE.parent.parent):
+        f = (base / m.group(1)).resolve()
+        if f.exists():
+            return f.read_text(encoding="utf-8")
+    return ""
 
 md = re.sub(r"^<!-- include (.+?) -->\s*$", _include, md, flags=re.M)
 md, items = pull_math(md)

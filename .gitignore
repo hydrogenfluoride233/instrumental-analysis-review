@@ -1,5 +1,8 @@
 *.pdf
-_tmp/
 *.bak
 私用/
+_tmp/
+课件/
+*骨架.md
+光谱部分 习题.md
 tools/katex/node_modules/
