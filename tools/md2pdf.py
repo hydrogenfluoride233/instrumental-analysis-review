@@ -188,7 +188,14 @@ def render_math(items):
 
 src, dst = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
 BASE = src.resolve().parent
-md, items = pull_math(src.read_text(encoding="utf-8"))
+md = src.read_text(encoding="utf-8")
+
+def _include(m):
+    f = (BASE / m.group(1)).resolve()
+    return f.read_text(encoding="utf-8") if f.exists() else ""
+
+md = re.sub(r"^<!-- include (.+?) -->\s*$", _include, md, flags=re.M)
+md, items = pull_math(md)
 rendered = render_math(items)
 body = convert(md)
 body = re.sub(r"<p>@@M(\d+)@@</p>", lambda m: f"<div class='disp'>{rendered[int(m.group(1))]}</div>", body)
