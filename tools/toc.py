@@ -61,7 +61,7 @@ def main():
     for ln in src.split("\n"):
         m = re.match(r"^(##|###) (.+)$", ln)
         if m and k < len(heads):
-            ln = f"{m.group(1)} {tok[k]} {m.group(2)}"
+            ln = f"{m.group(1)} {m.group(2)} {tok[k]}"
             k += 1
         lines.append(ln)
     tmp_md = md.parent / "_toc_pass1.md"

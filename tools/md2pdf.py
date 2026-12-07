@@ -42,6 +42,7 @@ hr { border: none; height: 10px; margin: 0; }
 .toc .row.sub .t { padding-left: 2em; }
 .toc .dots { flex: 1 1 auto; border-bottom: 1px dotted #9a9a9a; margin: 0 6px 4px; min-width: 16px; }
 .toc .pn { font-variant-numeric: tabular-nums; }
+.toc .grp { break-inside: avoid; }
 table.cardA { border: none; background: #faf9f6; border-left: 3px solid #3a3a3a; border-top: 1px solid #3a3a3a; margin: 5px 0 14px; font-size: 10.8pt; width: 100%; }
 table.cardA th { display: none; }
 table.cardA td { text-align: left; vertical-align: top; padding: 3px 10px; }
@@ -65,7 +66,7 @@ def inline(s):
     return s
 
 def render_toc(rows):
-    body = []
+    body, grp, open_grp = [], [], False
     for r in rows:
         if len(r) < 2:
             continue
@@ -79,9 +80,15 @@ def render_toc(rows):
         if t.startswith("**") and t.endswith("**"):
             t = t[2:-2]
             cls = "chap"
-        body.append(
+        if cls == "chap":
+            if open_grp:
+                body.append("<div class='grp'>" + "".join(grp) + "</div>")
+            grp, open_grp = [], True
+        grp.append(
             f"<div class='row {cls}'><span class='t'>{inline(t)}</span>"
             f"<span class='dots'></span><span class='pn'>{inline(p)}</span></div>")
+    if open_grp:
+        body.append("<div class='grp'>" + "".join(grp) + "</div>")
     return "<div class='toc'><div class='toch'>目录</div>" + "".join(body) + "</div>"
 
 def is_chapter(text):
@@ -103,6 +110,8 @@ def convert(md):
                 lines[i:i + 1] = f.read_text(encoding="utf-8").split("\n")
                 continue
             i += 1; continue
+        if l.strip() == "<!-- break -->":
+            out.append("<div style='page-break-before:always'></div>"); i += 1; continue
         if l.strip() == "<!-- TOC -->":
             rows = []; i += 1
             while i < len(lines) and lines[i].strip() != "<!-- /TOC -->":
@@ -121,7 +130,7 @@ def convert(md):
         if m:
             n, txt = len(m.group(1)), m.group(2)
             cls = " class='chap'" if n == 2 and is_chapter(txt) else ""
-            out.append(f"<h{n}{cls}>{inline(txt)}</h{n}>"); i += 1; continue
+            out.append(f"<h{n}{cls}>{inline(txt)}</h{n}>"); last_text = txt; i += 1; continue
         m = re.match(r"!\[(.*?)\]\((.+?)\)(?:\{(\d+)%\})?\s*$", l.strip())
         if m:
             cap, path, w = m.group(1), m.group(2), m.group(3) or "60"
@@ -138,7 +147,8 @@ def convert(md):
             rows = []
             while i < len(lines) and lines[i].startswith("|"):
                 rows.append([c.strip() for c in lines[i].strip().strip("|").split("|")]); i += 1
-            h = f"<table{(' class=' + chr(39) + pending + chr(39)) if pending else ''}><tr>" + "".join(f"<th>{inline(c)}</th>" for c in rows[0]) + "</tr>"
+            cls = pending or ("cardA" if "本章考点卡" in last_text else "")
+            h = f"<table{(' class=' + chr(39) + cls + chr(39)) if cls else ''}><tr>" + "".join(f"<th>{inline(c)}</th>" for c in rows[0]) + "</tr>"
             for r in rows[2:]:
                 h += "<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>"
             out.append(h + "</table>"); pending = ""; continue
@@ -156,6 +166,7 @@ def convert(md):
         while i < len(lines) and lines[i].strip() and not re.match(r"(#|\||- |> |---|<!)", lines[i]):
             buf.append(inline(lines[i])); i += 1
         out.append("<p>" + "<br>".join(buf) + "</p>")
+        last_text = buf[-1] if buf else last_text
     return "\n".join(out)
 
 MATH_RE = re.compile(r"\$\$(.+?)\$\$|\$(.+?)\$", re.S)
