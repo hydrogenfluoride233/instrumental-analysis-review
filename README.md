@@ -17,13 +17,14 @@
 
 | 文件 | 内容 | 大小 | SHA-256（前 16 位） |
 |---|---|---|---|
-| [光谱部分 总结](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-07/spec-summary.pdf) | 第 1、2、3、4、5、7、8 章，40 页 | 6.6 MB | 0a56f6e394f922d0 |
-| [光谱部分 讲稿与题单](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-07/spec-notes.pdf) | 第 1、2、3、4、5、7、8 章 + 跨章综合，67 页 | 6.0 MB | e2511e01624ea261 |
-| [质谱部分 总结](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-07/mass-summary.pdf) | 第 18 章，11 页 | 0.9 MB | 5287038bf4109894 |
-| [质谱部分 讲稿与题单](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-07/mass-notes.pdf) | 第 18 章，13 页 | 1.5 MB | 2b9e7a21efe342b3 |
-| [色谱部分 讲稿与题单](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-07/chroma-notes.pdf) | 块 1–8，63 页 | 7.6 MB | 5517ddebc49cd513 |
+| [光谱部分 总结](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-07/spec-summary.pdf) | 第 1、2、3、4、5、7、8 章，40 页 | 6.6 MB | 52cf9a96c2ee15d5 |
+| [光谱部分 讲稿与题单](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-07/spec-notes.pdf) | 第 1、2、3、4、5、7、8 章 + 跨章综合，67 页 | 6.0 MB | 30395714055f4646 |
+| [质谱部分 总结](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-07/mass-summary.pdf) | 第 18 章，10 页 | 0.9 MB | 5287038bf4109894 |
+| [质谱部分 讲稿与题单](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-07/mass-notes.pdf) | 第 18 章，13 页 | 1.5 MB | b92f73777b5550d7 |
+| [色谱部分 讲稿与题单](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-07/chroma-notes.pdf) | 块 1–8，63 页 | 7.5 MB | aef264ade04cfb24 |
+| [电化学部分 讲稿与题单](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-07/electro-notes.pdf) | 块 1–10，76 页 | 8.0 MB | eb0aaa82c000b3dc |
 
-每块最终发两份：总结、讲稿与题单。缺色谱、电化学的总结，电化学的讲稿与题单待作业题干核完补上。下载下来的文件名是链接里的英文名，内容不受影响；校验值取 SHA-256 前 16 位。
+每块最终发两份：总结、讲稿与题单。目前缺色谱、电化学的总结，等复习完一遍再补。下载下来的文件名是链接里的英文名，内容不受影响；校验值取 SHA-256 前 16 位。
 
 ## 重新生成 PDF
 
