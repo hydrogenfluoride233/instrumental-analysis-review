@@ -1,0 +1,5 @@
+*.pdf
+_tmp/
+*.bak
+私用/
+tools/katex/node_modules/
