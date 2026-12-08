@@ -42,8 +42,12 @@ def set_toc(md_path, body):
 
 
 def render(md_path, pdf):
-    subprocess.run([sys.executable, str(MD2PDF), str(md_path), str(pdf)],
+    subprocess.run([sys.executable, str(MD2PDF), str(md_path), str(pdf)] + FLAGS,
                    check=True, stdout=subprocess.DEVNULL)
+
+
+FLAGS = [x for x in sys.argv[1:] if x == "--formal"]
+sys.argv = [sys.argv[0]] + [x for x in sys.argv[1:] if x != "--formal"]
 
 
 def main():

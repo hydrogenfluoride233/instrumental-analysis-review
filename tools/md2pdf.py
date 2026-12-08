@@ -186,7 +186,9 @@ def render_math(items):
                        text=True, encoding="utf-8", cwd=str(KATEX), check=True)
     return json.loads(r.stdout)
 
-src, dst = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+FORMAL = "--formal" in sys.argv  # 正式版：删掉 <!-- 讲解 --> … <!-- /讲解 --> 之间的内容
+args = [x for x in sys.argv[1:] if x != "--formal"]
+src, dst = pathlib.Path(args[0]), pathlib.Path(args[1])
 BASE = src.resolve().parent
 md = src.read_text(encoding="utf-8")
 
@@ -198,6 +200,9 @@ def _include(m):
     return ""
 
 md = re.sub(r"^<!-- include (.+?) -->\s*$", _include, md, flags=re.M)
+if FORMAL:
+    md = re.sub(r"^<!-- 讲解 -->[ 	]*\n.*?^<!-- /讲解 -->[ 	]*\n?", "", md, flags=re.M | re.S)
+md = re.sub(r"^<!-- /?讲解 -->[ 	]*\n?", "", md, flags=re.M)
 md, items = pull_math(md)
 rendered = render_math(items)
 body = convert(md)
