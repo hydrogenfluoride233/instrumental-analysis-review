@@ -28,6 +28,8 @@ blockquote { border: none; background: none; padding: 0; margin: 5px 0 5px 2.2em
 .aside h4 { font-size: 11pt; color: #777; margin: 5px 0 2px; }
 .aside table { font-size: 10.6pt; }
 .aside b, .aside strong { color: #333; }
+.jj { background: #f8f4ea; border-left: 3px solid #c8a45a; padding: 3px 10px 4px; margin: 8px 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.jj::before { content: "讲解"; display: block; font-family: SimHei, "黑体"; font-size: 9.5pt; color: #a07c30; margin-bottom: 1px; }
 hr { border: none; height: 10px; margin: 0; }
 .pg { color: #555; font-size: 11pt; }
 .nowrap { white-space: nowrap; }
@@ -120,6 +122,10 @@ def convert(md):
                 i += 1
             i += 1
             out.append(render_toc(rows)); continue
+        if l.strip() == "<!-- 讲解 -->":
+            out.append("<div class='jj'>"); i += 1; continue
+        if l.strip() == "<!-- /讲解 -->":
+            out.append("</div>"); i += 1; continue
         if l.strip() == "<!-- aside -->":
             out.append("<div class='aside'>"); i += 1; continue
         if l.strip() == "<!-- /aside -->":
@@ -202,7 +208,6 @@ def _include(m):
 md = re.sub(r"^<!-- include (.+?) -->\s*$", _include, md, flags=re.M)
 if FORMAL:
     md = re.sub(r"^<!-- 讲解 -->[ 	]*\n.*?^<!-- /讲解 -->[ 	]*\n?", "", md, flags=re.M | re.S)
-md = re.sub(r"^<!-- /?讲解 -->[ 	]*\n?", "", md, flags=re.M)
 md, items = pull_math(md)
 rendered = render_math(items)
 body = convert(md)
