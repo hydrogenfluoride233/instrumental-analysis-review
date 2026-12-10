@@ -11,18 +11,17 @@
 | `色谱\` | 色谱部分总结（第 14、15、16 章） |
 | `电化学\` | 电化学部分总结（第 9、10 章；第 11、12 章编写中） |
 | `成品PDF\` | 出好的 PDF（不入库） |
-| `tools\` | 旧版生成脚本，已停用 |
 
 ## 下载 PDF
 
-每块两份：讲解版是正文加讲解和穿插练习；速查版去掉讲解和穿插练习，只留正文与作业题解答。光谱、质谱写得早，讲解块少，两版页数相同。
+每块两份：讲解版是正文加讲解和穿插练习；速查版去掉讲解和穿插练习，只留正文与作业题解答。光谱、质谱写得早，讲解块少，两版页数差一两页。
 
 | 块 | 讲解版 | 速查版 |
 |---|---|---|
-| 光谱（第 1–5、7、8 章） | [50 页，7.1 MB](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-10/spec-notes.pdf) | [50 页，7.1 MB](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-10/spec-quick.pdf) |
+| 光谱（第 1–5、7、8 章） | [46 页，6.9 MB](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-10/spec-notes.pdf) | [45 页，6.9 MB](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-10/spec-quick.pdf) |
 | 色谱（第 14–16 章） | [44 页，6.0 MB](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-10/chrom-notes.pdf) | [30 页，4.1 MB](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-10/chrom-quick.pdf) |
 | 电化学（第 9、10 章） | [31 页，3.9 MB](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-10/electro-notes.pdf) | [23 页，3.8 MB](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-10/electro-quick.pdf) |
-| 质谱（第 18 章） | [12 页，1.6 MB](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-10/mass-notes.pdf) | [12 页，1.6 MB](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-10/mass-quick.pdf) |
+| 质谱（第 18 章） | [10 页，1.5 MB](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-10/mass-notes.pdf) | [10 页，1.5 MB](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-10/mass-quick.pdf) |
 
 笔记仍在更新，电化学第 11、12 章写好后补发。内容有 AI 参与整理，可能有错漏，以课件与教材为准。下载下来的文件名是链接里的英文名。
 

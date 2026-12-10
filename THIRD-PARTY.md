@@ -21,10 +21,7 @@
 
 ## 工具
 
-| 项目 | 内容 |
-|---|---|
-| `tools\md2pdf.py`、`tools\toc.py` | 本仓库作者编写 |
-| KaTeX | 公式排版，MIT 许可（<https://katex.org/>）。`tools\katex\node_modules` 不入库，由使用者自己 `npm install` |
+本仓库不含生成脚本。总结由作者自己写的 [study-notes-kit](https://github.com/hydrogenfluoride233/study-notes-kit) 排版，其中用到的 KaTeX（公式排版，MIT 许可，<https://katex.org/>）归其作者。
 
 ## 遗漏与联系
 
