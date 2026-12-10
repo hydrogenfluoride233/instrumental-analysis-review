@@ -8,32 +8,33 @@
 |---|---|
 | `光谱\` | 光谱部分总结（第 1、2、3、4、5、7、8 章） |
 | `质谱\` | 质谱部分总结（第 18 章） |
-| `色谱\` | 色谱部分总结（编写中），现在只有插图 |
-| `电化学\` | 电化学部分总结（编写中），现在只有插图 |
+| `色谱\` | 色谱部分总结（第 14、15、16 章） |
+| `电化学\` | 电化学部分总结（第 9、10 章；第 11、12 章编写中） |
 | `成品PDF\` | 出好的 PDF（不入库） |
-| `tools\` | 生成 PDF 用的脚本 |
+| `tools\` | 旧版生成脚本，已停用 |
 
 ## 下载 PDF
 
-| 文件 | 内容 | 大小 | SHA-256（前 16 位） |
-|---|---|---|---|
-| [光谱部分 总结](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-08/spec-summary.pdf) | 第 1、2、3、4、5、7、8 章，含作业与思考题解答，45 页 | 6.4 MB | 85e02d2aacb8b438 |
-| [质谱部分 总结](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-08/mass-summary.pdf) | 第 18 章，含作业与思考题解答，10 页 | 1.5 MB | fbfd2e709c944f44 |
+每块两份：讲解版是正文加讲解和穿插练习；速查版去掉讲解和穿插练习，只留正文与作业题解答。光谱、质谱写得早，讲解块少，两版页数相同。
 
-每块发一份总结。色谱、电化学的总结还在写，写好后补上。下载下来的文件名是链接里的英文名，内容不受影响；校验值取 SHA-256 前 16 位。
+| 块 | 讲解版 | 速查版 |
+|---|---|---|
+| 光谱（第 1–5、7、8 章） | [50 页，7.1 MB](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-10/spec-notes.pdf) | [50 页，7.1 MB](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-10/spec-quick.pdf) |
+| 色谱（第 14–16 章） | [44 页，6.0 MB](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-10/chrom-notes.pdf) | [30 页，4.1 MB](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-10/chrom-quick.pdf) |
+| 电化学（第 9、10 章） | [31 页，3.9 MB](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-10/electro-notes.pdf) | [23 页，3.8 MB](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-10/electro-quick.pdf) |
+| 质谱（第 18 章） | [12 页，1.6 MB](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-10/mass-notes.pdf) | [12 页，1.6 MB](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-10/mass-quick.pdf) |
+
+笔记仍在更新，电化学第 11、12 章写好后补发。内容有 AI 参与整理，可能有错漏，以课件与教材为准。下载下来的文件名是链接里的英文名。
 
 ## 重新生成 PDF
 
-需要 Python 3、Node（装 KaTeX）、Microsoft Edge。
+生成工具在 [study-notes-kit](https://github.com/hydrogenfluoride233/study-notes-kit)，需要 Python 3、Node、Microsoft Edge，安装见那边的 `setup.md`。
 
 ```powershell
-cd tools\katex
-npm install
-cd ..\..
-python tools\md2pdf.py "光谱\光谱部分 总结.md" "成品PDF\光谱部分 总结.pdf"
+python <study-notes-kit>\toc.py "<绝对路径>\色谱\色谱部分 总结.md" "<绝对路径>\成品PDF\色谱部分 讲解版.pdf" --profile instr
 ```
 
-公式写 LaTeX，物理量斜体、单位正体。要带页码目录时用 `tools\toc.py`，参数与 `md2pdf.py` 相同，输出路径写绝对路径。
+速查版加 `--quick`。公式写 LaTeX，物理量斜体、单位正体。
 
 ## 使用许可
 
