@@ -46,8 +46,8 @@ def render(md_path, pdf):
                    check=True, stdout=subprocess.DEVNULL)
 
 
-FLAGS = [x for x in sys.argv[1:] if x == "--formal"]
-sys.argv = [sys.argv[0]] + [x for x in sys.argv[1:] if x != "--formal"]
+FLAGS = [x for x in sys.argv[1:] if x in ("--quick", "--formal", "--noquestions")]
+sys.argv = [sys.argv[0]] + [x for x in sys.argv[1:] if x not in ("--quick", "--formal", "--noquestions")]
 
 
 def main():

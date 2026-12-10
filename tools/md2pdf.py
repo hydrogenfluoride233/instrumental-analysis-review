@@ -7,7 +7,7 @@ KATEX = pathlib.Path(__file__).resolve().parent / "katex"
 
 EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 CSS = """
-@page { size: A4; margin: 16mm 16mm 18mm 16mm; }
+@page { size: A4; margin: 16mm 16mm 18mm 16mm; @bottom-center { content: counter(page); font-family: "Times New Roman", serif; font-size: 10pt; color: #444; } }
 body { font-family: "Times New Roman", "SimSun", serif; font-size: 12pt; line-height: 1.55; color: #111; }
 h1 { font-family: "Times New Roman", "SimHei", sans-serif; font-size: 17pt; text-align: center; margin: 0 0 6px; }
 h2 { font-family: "Times New Roman", "SimHei", sans-serif; font-size: 15pt; margin: 20px 0 8px; break-after: avoid; page-break-after: avoid; }
@@ -152,9 +152,9 @@ def convert(md):
             out.append(render_toc(rows)); continue
         if l.strip() == "<!-- 讲解 -->":
             closeq()
-            out.append("<div class='jj'>"); jjs = True; jjo = True; i += 1; continue
+            out.append("<div class='jj'>"); jjs = True; jjo = True; sub = 0; i += 1; continue
         if l.strip() == "<!-- 练习 -->":
-            closeq(); inq = True; i += 1; continue
+            closeq(); inq = True; sub = 0; i += 1; continue
         if l.strip() == "<!-- /练习 -->":
             closeq(); inq = False; i += 1; continue
         if l.strip() == "<!-- /讲解 -->":
@@ -221,17 +221,21 @@ def convert(md):
             else:
                 out.append(f"<ul{style}>" + "".join(f"<li>{inline(x)}</li>" for x in items) + "</ul>")
             continue
-        m = re.match(r"^(\d+)\)\s+(.*)$", l)
+        m = re.match(r"^(\d+)\.\s+(.*)$", l)
         if m:
             ensureq()
             out.append(f"<div class='numitem' style='margin-left:1em'><span class='n'>{m.group(1)}.&nbsp;</span><span class='tx'>{inline(m.group(2))}</span></div>")
             sub = 2; i += 1; continue
-        m = re.match(r"^(（\d+）|[①-⑳])\s*(.*)$", l)
+        m = re.match(r"^(（\d+）)\s*(.*)$", l)
         if m:
             ensureq()
-            style = f" style='margin-left:{sub}em'" if sub else ""
-            out.append(f"<div class='numitem'{style}><span class='n'>{m.group(1)}&nbsp;</span><span class='tx'>{inline(m.group(2))}</span></div>")
-            i += 1; continue
+            out.append(f"<div class='numitem' style='margin-left:2em'><span class='n'>{m.group(1)}&nbsp;</span><span class='tx'>{inline(m.group(2))}</span></div>")
+            sub = 5; i += 1; continue
+        m = re.match(r"^([①-⑳])\s*(.*)$", l)
+        if m:
+            ensureq()
+            out.append(f"<div class='numitem' style='margin-left:5em'><span class='n'>{m.group(1)}&nbsp;</span><span class='tx'>{inline(m.group(2))}</span></div>")
+            sub = 6; i += 1; continue
         if l.startswith("> "):
             buf = []
             while i < len(lines) and lines[i].startswith("> "):
@@ -246,7 +250,7 @@ def convert(md):
         ensureq()
         style = f" style='margin-left:{sub}em'" if sub else ""
         buf = []
-        while i < len(lines) and lines[i].strip() and not re.match(r"(#|\||- |> |---|<!|\d+\)\s|（\d+）|[①-⑳])", lines[i].strip()):
+        while i < len(lines) and lines[i].strip() and not re.match(r"(#|\||- |> |---|<!|\d+\.\s|（\d+）|[①-⑳])", lines[i].strip()):
             buf.append(inline(lines[i].strip())); i += 1
         out.append(f"<p{style}>" + "<br>".join(buf) + "</p>")
         last_text = buf[-1] if buf else last_text
@@ -269,9 +273,10 @@ def render_math(items):
                        text=True, encoding="utf-8", cwd=str(KATEX), check=True)
     return json.loads(r.stdout)
 
-FORMAL = "--formal" in sys.argv  # 正式版：删掉 <!-- 讲解 --> … <!-- /讲解 --> 之间的内容
-NOQUESTIONS = "--noquestions" in sys.argv  # 速查版：删掉 <!-- 练习 --> … <!-- /练习 --> 之间的内容
-args = [x for x in sys.argv[1:] if x not in ("--formal", "--noquestions")]
+QUICK = "--quick" in sys.argv        # 速查版：讲解、练习两块一起去掉
+FORMAL = QUICK or "--formal" in sys.argv          # 旧开关，只删讲解
+NOQUESTIONS = QUICK or "--noquestions" in sys.argv  # 旧开关，只删练习
+args = [x for x in sys.argv[1:] if x not in ("--quick", "--formal", "--noquestions")]
 src, dst = pathlib.Path(args[0]), pathlib.Path(args[1])
 BASE = src.resolve().parent
 md = src.read_text(encoding="utf-8")
