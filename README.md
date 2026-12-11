@@ -1,5 +1,7 @@
 # 仪器分析复习资料
 
+[![许可](https://img.shields.io/badge/许可-CC_BY--NC--SA_4.0-lightgrey.svg)](LICENSE)
+
 吉林大学化学学院仪器分析课程的复习材料。一个大块一个文件夹，里面放这一块的总结。
 
 ## 目录
@@ -35,11 +37,16 @@ python <study-notes-kit>\toc.py "<绝对路径>\色谱\色谱部分 总结.md" "
 
 速查版加 `--quick`。公式写 LaTeX，物理量斜体、单位正体。
 
-## 使用许可
+## 授权｜License
 
-本仓库的文字以 [CC BY-NC-SA 4.0](LICENSE) 授权：可以自由复制、修改、再分发，但要署名、不能用于商业用途、改编后的作品也要用同样的协议。
+| 范围 | 许可 |
+|---|---|
+| 总结正文、题解与说明文字 | [CC BY-NC-SA 4.0](LICENSE)（署名—非商业性使用—相同方式共享） |
+| 插图（各块 `图\` 目录） | 截自课程课件，版权归任课教师，不在本授权范围内 |
+| 教材与习题集的题面 | 版权归出版社，不在本授权范围内 |
+| 复用时的署名 | 见 [THIRD-PARTY.md](THIRD-PARTY.md) 末节 |
 
-插图截自课程课件，版权归任课教师；总结里的作业题、思考题照录教材题面；两者的来源与处理见 [THIRD-PARTY](THIRD-PARTY.md)，不在本仓库授权的范围内。
+生成 PDF 的工具不在本仓库，见 [study-notes-kit](https://github.com/hydrogenfluoride233/study-notes-kit)。
 
 ## 说明
 
