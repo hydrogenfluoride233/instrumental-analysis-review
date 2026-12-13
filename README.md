@@ -11,7 +11,7 @@
 | `光谱\` | 光谱部分总结（第 1、2、3、4、5、7、8 章） |
 | `质谱\` | 质谱部分总结（第 18 章） |
 | `色谱\` | 色谱部分总结（第 14、15、16 章） |
-| `电化学\` | 电化学部分总结（第 9、10 章；第 11、12 章编写中） |
+| `电化学\` | 电化学部分总结（第 9–12 章） |
 | `成品PDF\` | 出好的 PDF（不入库） |
 
 ## 下载 PDF
@@ -22,10 +22,10 @@
 |---|---|---|
 | 光谱（第 1–5、7、8 章） | [46 页，6.9 MB](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-10/spec-notes.pdf) | [45 页，6.9 MB](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-10/spec-quick.pdf) |
 | 色谱（第 14–16 章） | [44 页，6.0 MB](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-10/chrom-notes.pdf) | [30 页，4.1 MB](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-10/chrom-quick.pdf) |
-| 电化学（第 9、10 章） | [31 页，3.9 MB](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-10/electro-notes.pdf) | [23 页，3.8 MB](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-10/electro-quick.pdf) |
+| 电化学（第 9–12 章） | [64 页，6.4 MB](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-10/electro-notes.pdf) | [48 页，6.2 MB](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-10/electro-quick.pdf) |
 | 质谱（第 18 章） | [10 页，1.5 MB](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-10/mass-notes.pdf) | [10 页，1.5 MB](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-10/mass-quick.pdf) |
 
-笔记仍在更新，电化学第 11、12 章写好后补发。内容有 AI 参与整理，可能有错漏，以课件与教材为准。下载下来的文件名是链接里的英文名。
+笔记仍在更新。内容有 AI 参与整理，可能有错漏，以课件与教材为准。下载下来的文件名是链接里的英文名。
 
 ## 重新生成 PDF
 
