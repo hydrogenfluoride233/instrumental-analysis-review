@@ -16,12 +16,12 @@
 
 ## 下载 PDF
 
-每块两份：讲解版是正文加讲解和穿插练习；速查版去掉讲解和穿插练习，只留正文与作业题解答。光谱、质谱写得早，讲解块少，两版页数差一两页。
+每块提供讲解版与速查版。色谱讲解版含正文、讲解和练习；色谱速查版只保留正文，不含章末作业、思考题及答案。
 
 | 块 | 讲解版 | 速查版 |
 |---|---|---|
 | 光谱（第 1–5、7、8 章） | [46 页，6.9 MB](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-10/spec-notes.pdf) | [45 页，6.9 MB](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-10/spec-quick.pdf) |
-| 色谱（第 14–16 章） | [44 页，6.0 MB](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-10/chrom-notes.pdf) | [30 页，4.1 MB](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-10/chrom-quick.pdf) |
+| 色谱（第 14–16 章） | [44 页，3.6 MB](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-10/chrom-notes.pdf) | [23 页，1.7 MB](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-10/chrom-quick.pdf) |
 | 电化学（第 9–12 章） | [64 页，6.4 MB](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-10/electro-notes.pdf) | [48 页，6.2 MB](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-10/electro-quick.pdf) |
 | 质谱（第 18 章） | [10 页，1.5 MB](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-10/mass-notes.pdf) | [10 页，1.5 MB](https://github.com/hydrogenfluoride233/instrumental-analysis-review/releases/download/2026-12-10/mass-quick.pdf) |
 
