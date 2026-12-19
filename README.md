@@ -33,7 +33,7 @@
 生成工具在 [study-notes-kit](https://github.com/hydrogenfluoride233/study-notes-kit)，需要 Python 3、Node、Microsoft Edge，安装见那边的 `setup.md`。
 
 ```powershell
-python <study-notes-kit>\toc.py "<绝对路径>\色谱\色谱部分 总结.md" "<绝对路径>\成品PDF\色谱部分 讲解版.pdf" --profile instr
+python <study-notes-kit>\toc.py "<绝对路径>\色谱\色谱部分 总结.md" "<绝对路径>\成品PDF\色谱部分 讲解版.pdf" --profile summary
 ```
 
 速查版加 `--quick`。公式写 LaTeX，物理量斜体、单位正体。
